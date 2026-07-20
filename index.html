@@ -1,0 +1,113 @@
+<html style="margin:0;padding:0;">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+(function(){
+  var s = document.createElement('style');
+  s.textContent = ':root{--bg:#1a1a1a;--card:#242424;--text:#fcfcfc;--muted:#b0b0b0;--accent:#D39D66;--accent-soft:rgba(211,157,102,.15);--danger:#921F20;--border:rgba(255,255,255,.08)}.reveal{opacity:0;transform:translateY(20px);animation:fadeUp .6s ease forwards}.reveal:nth-child(2){animation-delay:.1s}.reveal:nth-child(3){animation-delay:.2s}.reveal:nth-child(4){animation-delay:.3s}.reveal:nth-child(5){animation-delay:.4s}@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}.gold-card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;box-shadow:0 0 15px rgba(211,157,102,.05)}.gold-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(211,157,102,.25),0 0 20px rgba(211,157,102,.15);border-color:var(--accent)}.glow-btn{transition:box-shadow .2s ease}.glow-btn:hover{box-shadow:0 0 18px rgba(211,157,102,.5)}.character-glow{filter:drop-shadow(0 0 12px rgba(211,157,102,.35))}@keyframes pulse-glow{0%,100%{box-shadow:0 0 10px rgba(211,157,102,.2)}50%{box-shadow:0 0 22px rgba(211,157,102,.4)}}.pulse{animation:pulse-glow 2.5s infinite ease-in-out}';
+  document.head.appendChild(s);
+})();
+</script>
+<div style="background-color:var(--bg);box-sizing:border-box;min-height:100%;font-family:'Roboto',sans-serif;color:var(--text)">
+  <div class="max-w-2xl mx-auto px-4 py-6">
+    <!-- Шапка с персонажем -->
+    <div class="reveal mb-8">
+      <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:12px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <svg class="character-glow" width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Стилизованное изображение Вардена -->
+            <ellipse cx="32" cy="52" rx="16" ry="6" fill="#1a1a1a"/>
+            <rect x="22" y="22" width="20" height="28" rx="4" fill="#2b2b2b" stroke="#D39D66" stroke-width="1.5"/>
+            <rect x="20" y="14" width="24" height="14" rx="3" fill="#3a3a3a" stroke="#D39D66" stroke-width="1.2"/>
+            <rect x="24" y="17" width="16" height="6" rx="1" fill="#921F20" opacity="0.8"/>
+            <line x1="24" y1="20" x2="40" y2="20" stroke="#D39D66" stroke-width="1"/>
+            <rect x="26" y="30" width="12" height="2" rx="1" fill="#D39D66"/>
+            <rect x="26" y="35" width="12" height="2" rx="1" fill="#D39D66"/>
+            <rect x="26" y="40" width="8" height="2" rx="1" fill="#D39D66"/>
+            <path d="M18 30 L14 38 L18 46" stroke="#3a3a3a" stroke-width="3" fill="none"/>
+            <path d="M46 30 L50 38 L46 46" stroke="#3a3a3a" stroke-width="3" fill="none"/>
+            <circle cx="32" cy="8" r="3" fill="#D39D66" opacity="0.6"/>
+          </svg>
+          <div>
+            <h1 class="text-xl font-bold">Банк золота · Standoff 2</h1>
+            <p style="color:var(--muted);font-size:12px">Официальный партнёрский сервис</p>
+          </div>
+        </div>
+        <div class="pulse" style="display:flex;align-items:center;gap:6px;background:var(--accent-soft);padding:6px 10px;border-radius:6px;color:var(--accent);font-weight:500">
+          <span>●</span>
+          <span id="balance">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Статистика -->
+    <div class="reveal grid grid-cols-3 gap-3 mb-8">
+      <div class="rounded-xl p-3 text-center" style="background:var(--card);border:1px solid var(--border);box-shadow:0 0 12px rgba(211,157,102,.08)">
+        <div style="font-size:20px;font-weight:700;color:var(--accent)">12 480 500</div>
+        <div style="color:var(--muted);font-size:11px;margin-top:2px">Всего золота продано</div>
+      </div>
+      <div class="rounded-xl p-3 text-center" style="background:var(--card);border:1px solid var(--border);box-shadow:0 0 12px rgba(211,157,102,.08)">
+        <div style="font-size:20px;font-weight:700;color:var(--accent)">8 921</div>
+        <div style="color:var(--muted);font-size:11px;margin-top:2px">Довольных покупателей</div>
+      </div>
+      <div class="rounded-xl p-3 text-center" style="background:var(--card);border:1px solid var(--border);box-shadow:0 0 12px rgba(211,157,102,.08)">
+        <div style="font-size:20px;font-weight:700;color:var(--accent)">142</div>
+        <div style="color:var(--muted);font-size:11px;margin-top:2px">Сейчас на сайте</div>
+      </div>
+    </div>
+
+    <!-- Карточки с золотом -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+      <div class="reveal gold-card rounded-xl p-5" style="background:var(--card);border:1px solid var(--border)">
+        <div class="text-center">
+          <div style="font-size:32px;font-weight:700;color:var(--accent);margin-bottom:4px">500</div>
+          <div style="color:var(--muted);font-size:12px;margin-bottom:16px">золота</div>
+          <button onclick="buyGold(500, 1)" class="glow-btn" style="width:100%;padding:10px;border:none;border-radius:6px;background:var(--accent);color:#1a1a1a;font-weight:600;cursor:pointer">Купить · 1 USDT</button>
+        </div>
+      </div>
+      <div class="reveal gold-card rounded-xl p-5" style="background:var(--card);border:1px solid var(--border)">
+        <div class="text-center">
+          <div style="font-size:32px;font-weight:700;color:var(--accent);margin-bottom:4px">1200</div>
+          <div style="color:var(--muted);font-size:12px;margin-bottom:16px">золота <span style="color:var(--accent)">+20% бонус</span></div>
+          <button onclick="buyGold(1200, 2)" class="glow-btn" style="width:100%;padding:10px;border:none;border-radius:6px;background:var(--accent);color:#1a1a1a;font-weight:600;cursor:pointer">Купить · 2 USDT</button>
+        </div>
+      </div>
+      <div class="reveal gold-card rounded-xl p-5" style="background:var(--card);border:1px solid var(--border)">
+        <div class="text-center">
+          <div style="font-size:32px;font-weight:700;color:var(--accent);margin-bottom:4px">3000</div>
+          <div style="color:var(--muted);font-size:12px;margin-bottom:16px">золота <span style="color:var(--accent)">+35% бонус</span></div>
+          <button onclick="buyGold(3000, 5)" class="glow-btn" style="width:100%;padding:10px;border:none;border-radius:6px;background:var(--accent);color:#1a1a1a;font-weight:600;cursor:pointer">Купить · 5 USDT</button>
+        </div>
+      </div>
+      <div class="reveal gold-card rounded-xl p-5" style="background:var(--card);border:1px solid var(--border)">
+        <div class="text-center">
+          <div style="font-size:32px;font-weight:700;color:var(--accent);margin-bottom:4px">10000</div>
+          <div style="color:var(--muted);font-size:12px;margin-bottom:16px">золота <span style="color:var(--accent)">+50% бонус</span></div>
+          <button onclick="buyGold(10000, 15)" class="glow-btn" style="width:100%;padding:10px;border:none;border-radius:6px;background:var(--accent);color:#1a1a1a;font-weight:600;cursor:pointer">Купить · 15 USDT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Информация -->
+    <div class="reveal rounded-xl p-4" style="background:var(--card);border:1px solid var(--border)">
+      <h3 class="font-semibold mb-2">Как это работает?</h3>
+      <ul style="color:var(--muted);font-size:14px;line-height:1.6;list-style:none;padding:0">
+        <li>• Выберите нужное количество золота</li>
+        <li>• Оплатите удобным способом через Криптобота</li>
+        <li>• После подтверждения оплаты золото будет начислено на ваш игровой аккаунт</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+Telegram.WebApp.ready();
+Telegram.WebApp.expand();
+
+function buyGold(amount, price) {
+  const data = JSON.stringify({ amount, price });
+  Telegram.WebApp.sendData(data);
+  Telegram.WebApp.showAlert(`Создаём счёт на ${price} USDT за ${amount} золота...`);
+}
+</script>
+</html>
